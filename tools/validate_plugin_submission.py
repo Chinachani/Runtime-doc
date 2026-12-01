@@ -8,7 +8,7 @@ Validates:
 2. plugin.toml presence and schema compliance
 3. Permission and dependency declarations
 4. SHA-256 hash matching
-5. Updates or appends to market.json
+5. Generates a proposed catalog entry; only updates a local file on explicit request
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -82,6 +83,8 @@ def parse_issue_body(body: str) -> dict[str, str]:
                 current_key = "sha256"
             elif "仓库" in header_name or "Repo URL" in header_name:
                 current_key = "repo_url"
+            elif "分类标签" in header_name or "Tags" in header_name or (("标签" in header_name) and ("分类" not in header_name)):
+                current_key = "tags"
             elif "分类" in header_name or "Category" in header_name:
                 current_key = "category"
             elif "图标" in header_name or "Icon" in header_name:
@@ -90,21 +93,62 @@ def parse_issue_body(body: str) -> dict[str, str]:
                 current_key = "description"
             else:
                 current_key = header_name.lower().replace(" ", "_")
-        elif current_key is not None:
-            buffer.append(line)
+        else:
+            stripped = line.strip()
+            kv_match = re.match(r"^[-*]?\s*(?:\*\*)?([^\*:\n]+)(?:\*\*)?\s*[:：]\s*(.+)$", stripped)
+            if kv_match:
+                k_raw = kv_match.group(1).strip()
+                v_raw = kv_match.group(2).strip().strip("`")
+                if "分类标签" in k_raw or "Tags" in k_raw or (("标签" in k_raw) and ("分类" not in k_raw)):
+                    if not data.get("tags"):
+                        data["tags"] = v_raw
+                elif ("分类" in k_raw or "Category" in k_raw) and "标签" not in k_raw:
+                    if not data.get("category"):
+                        data["category"] = v_raw
+                elif "插件标识" in k_raw or "插件 ID" in k_raw or "Plugin ID" in k_raw:
+                    if not data.get("plugin_id"):
+                        data["plugin_id"] = v_raw
+                elif "版本" in k_raw or "Version" in k_raw:
+                    if not data.get("version"):
+                        data["version"] = v_raw.lstrip("vV")
+                elif "下载" in k_raw or "Download URL" in k_raw:
+                    if not data.get("download_url"):
+                        data["download_url"] = v_raw
+                elif "SHA-256" in k_raw or "sha256" in k_raw.lower():
+                    if not data.get("sha256"):
+                        data["sha256"] = v_raw
+                elif "仓库" in k_raw or "Repo" in k_raw:
+                    if not data.get("repo_url"):
+                        data["repo_url"] = v_raw
+                elif "图标" in k_raw or "Icon" in k_raw:
+                    if not data.get("icon"):
+                        data["icon"] = v_raw
+            if current_key is not None:
+                buffer.append(line)
 
     if current_key and buffer:
         data[current_key] = "\n".join(buffer).strip()
 
+    # Clean up empty or GitHub default "_No response_" fields
+    for k, v in list(data.items()):
+        if isinstance(v, str) and v.strip().lower() in {"_no response_", "no response"}:
+            del data[k]
+
     # Also look for backtick blocks or key: value fallback
-    if "market.json" in body and "```json" in body:
+    if "```json" in body:
         try:
             json_block = body.split("```json", 1)[1].split("```", 1)[0].strip()
             item = json.loads(json_block)
-            for k in ("plugin_id", "id", "version", "download_url", "sha256", "category", "icon", "description", "repo_url"):
+            for k in ("plugin_id", "id", "version", "download_url", "sha256", "category", "icon", "description", "repo_url", "tags"):
                 if k in item and (k not in data or not data[k]):
                     norm_k = "plugin_id" if k == "id" else k
-                    data[norm_k] = str(item[k])
+                    if k == "tags":
+                        if isinstance(item[k], list):
+                            data["tags"] = ", ".join(str(t) for t in item[k])
+                        elif isinstance(item[k], str):
+                            data["tags"] = item[k]
+                    else:
+                        data[norm_k] = str(item[k])
         except Exception:
             pass
 
@@ -220,6 +264,54 @@ def download_zip(url: str, timeout: int = 30) -> bytes:
         raise ValidationError(f"无法从 '{url}' 下载插件包: {exc}") from exc
 
 
+def normalize_submission_tags(
+    tags: list[str] | str | None,
+    default_category: str = "tools",
+) -> list[str]:
+    """
+    Standardize tags: 1-8 tags, max 32 chars each, trim and deduplicate.
+    If tags is None or empty or "_No response_": fallback to [default_category].
+    """
+    cat = default_category.strip() if isinstance(default_category, str) else "tools"
+    fallback = [cat or "tools"]
+
+    if tags is None:
+        return fallback
+
+    if isinstance(tags, str):
+        t_str = tags.strip()
+        if not t_str or t_str.lower() in {"_no response_", "no response"}:
+            return fallback
+        raw_items = re.split(r"[,，、;；\n]+", t_str)
+    elif isinstance(tags, (list, tuple, set)):
+        if tags and all(str(x or "").strip().lower() in {"_no response_", "no response"} for x in tags):
+            return fallback
+        raw_items = list(tags)
+    else:
+        raise ValidationError("分类标签必须为字符串列表或以逗号分隔的文本")
+
+    cleaned: list[str] = []
+    seen: set[str] = set()
+    for item in raw_items:
+        t = str(item or "").strip()
+        if not t or t.lower() in {"_no response_", "no response"}:
+            continue
+        if len(t) > 32:
+            raise ValidationError(f"单个分类标签长度不能超过 32 个字符: {t}")
+        key = t.lower()
+        if key not in seen:
+            seen.add(key)
+            cleaned.append(t)
+
+    if not cleaned:
+        raise ValidationError("提供的分类标签不能为空，请至少提供 1 个有效标签")
+
+    if len(cleaned) > 8:
+        raise ValidationError(f"分类标签数量不能超过 8 个 (当前提供了 {len(cleaned)} 个)")
+
+    return cleaned
+
+
 def validate_submission(
     zip_bytes: bytes,
     download_url: str,
@@ -227,6 +319,7 @@ def validate_submission(
     expected_hash: str | None = None,
     category: str = "tools",
     icon: str = "🚀",
+    tags: list[str] | str | None = None,
 ) -> tuple[dict[str, Any], list[str]]:
     """
     Run comprehensive checks on zip bytes and metadata.
@@ -248,6 +341,7 @@ def validate_submission(
     description = metadata.get("desc") or plugin_meta.get("description") or f"{name} 插件"
     author = metadata.get("author") or "社区开发者"
     final_icon = metadata.get("icon") or icon or "📦"
+    final_tags = normalize_submission_tags(tags, default_category=category)
 
     market_entry = {
         "id": plugin_id,
@@ -262,7 +356,7 @@ def validate_submission(
         "sha256": actual_hash,
         "size_bytes": len(zip_bytes),
         "permissions": manifest.get("permissions", []),
-        "tags": [category],
+        "tags": final_tags,
     }
 
     return market_entry, warnings
@@ -271,17 +365,33 @@ def validate_submission(
 def update_market_file(market_file: Path, new_entry: dict[str, Any]) -> str:
     """
     Updates or inserts the entry into market.json.
+    Supports both wrapped dict ({"version": ..., "plugins": [...]}) and direct list.
+    Fails closed: if market_file exists but cannot be parsed, or plugins shape is illegal,
+    raises ValidationError without modifying the file.
     Returns an action string: 'added' or 'updated'.
     """
-    if not market_file.exists():
-        market_data: list[dict[str, Any]] = []
-    else:
+    is_wrapped = False
+    raw_wrapper: dict[str, Any] = {}
+    market_data: list[dict[str, Any]] = []
+
+    if market_file.exists():
         try:
-            market_data = json.loads(market_file.read_text(encoding="utf-8"))
-            if not isinstance(market_data, list):
-                market_data = []
-        except Exception:
-            market_data = []
+            loaded = json.loads(market_file.read_text(encoding="utf-8"))
+        except Exception as exc:
+            raise ValidationError(f"已存在的市场清单文件无法解析为有效 JSON: {exc}") from exc
+
+        if isinstance(loaded, dict):
+            if "plugins" not in loaded:
+                raise ValidationError("已存在的市场清单文件格式非法: 缺少 'plugins' 字段")
+            if not isinstance(loaded["plugins"], list):
+                raise ValidationError("已存在的市场清单文件格式非法: 'plugins' 必须为数组")
+            is_wrapped = True
+            raw_wrapper = loaded
+            market_data = loaded["plugins"]
+        elif isinstance(loaded, list):
+            market_data = loaded
+        else:
+            raise ValidationError("已存在的市场清单文件根对象格式非法: 必须为对象或数组")
 
     action = "added"
     existing_idx = None
@@ -298,7 +408,12 @@ def update_market_file(market_file: Path, new_entry: dict[str, Any]) -> str:
 
     # Sort deterministically by id
     market_data.sort(key=lambda x: str(x.get("id", "")))
-    market_file.write_text(json.dumps(market_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if is_wrapped:
+        raw_wrapper["plugins"] = market_data
+        output_str = json.dumps(raw_wrapper, ensure_ascii=False, indent=2) + "\n"
+    else:
+        output_str = json.dumps(market_data, ensure_ascii=False, indent=2) + "\n"
+    market_file.write_text(output_str, encoding="utf-8")
     return action
 
 
@@ -309,6 +424,7 @@ def main() -> int:
     parser.add_argument("--expected-hash", type=str, help="Expected SHA-256 hash")
     parser.add_argument("--repo-url", type=str, default="", help="Plugin source repository URL")
     parser.add_argument("--category", type=str, default="tools", help="Marketplace category")
+    parser.add_argument("--tags", type=str, default=None, help="Marketplace classification tags (comma separated)")
     parser.add_argument("--icon", type=str, default="🚀", help="Plugin display icon")
     parser.add_argument("--issue-body", type=str, help="Raw GitHub issue body text")
     parser.add_argument("--market-json-path", type=str, help="Path to market.json to update")
@@ -322,10 +438,12 @@ def main() -> int:
     expected_hash = args.expected_hash
     category = args.category
     icon = args.icon
+    tags = args.tags
     zip_bytes: bytes | None = None
 
-    if args.issue_body:
-        parsed_data = parse_issue_body(args.issue_body)
+    issue_body_text = args.issue_body or os.environ.get("ISSUE_BODY")
+    if issue_body_text:
+        parsed_data = parse_issue_body(issue_body_text)
         if "download_url" in parsed_data:
             download_url = parsed_data["download_url"].strip()
         if "sha256" in parsed_data:
@@ -334,6 +452,8 @@ def main() -> int:
             repo_url = parsed_data["repo_url"].strip()
         if "category" in parsed_data:
             category = parsed_data["category"].strip()
+        if "tags" in parsed_data and parsed_data["tags"]:
+            tags = parsed_data["tags"].strip()
         if "icon" in parsed_data:
             icon = parsed_data["icon"].strip()
 
@@ -346,7 +466,7 @@ def main() -> int:
         if not download_url:
             download_url = f"file://{file_path.resolve()}"
     elif download_url:
-        print(f"📥 正在从 URL 下载插件包: {download_url}...")
+        print(f"📥 正在从 URL 下载插件包: {download_url}...", file=sys.stderr)
         try:
             zip_bytes = download_zip(download_url)
         except ValidationError as exc:
@@ -364,6 +484,7 @@ def main() -> int:
             expected_hash=expected_hash,
             category=category,
             icon=icon,
+            tags=tags,
         )
     except ValidationError as exc:
         print(f"❌ 插件校验失败:\n{exc}", file=sys.stderr)
@@ -373,7 +494,7 @@ def main() -> int:
     if args.update_market and args.market_json_path:
         market_file = Path(args.market_json_path)
         action = update_market_file(market_file, market_entry)
-        print(f"✅ market.json 已更新 (动作: {action}): {market_file}")
+        print(f"✅ market.json 已更新 (动作: {action}): {market_file}", file=sys.stderr)
 
     if args.output_json:
         result = {
@@ -388,6 +509,8 @@ def main() -> int:
         print(f"- 标识: {market_entry['id']}")
         print(f"- 名称: {market_entry['name']}")
         print(f"- 版本: {market_entry['version']}")
+        print(f"- 分类: {market_entry['category']}")
+        print(f"- 标签: {', '.join(market_entry.get('tags', []))}")
         print(f"- 体积: {market_entry['size_bytes']} 字节 ({round(market_entry['size_bytes']/1024)} KB)")
         print(f"- SHA-256: {market_entry['sha256']}")
         if warnings:
