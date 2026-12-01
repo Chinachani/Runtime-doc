@@ -8,7 +8,7 @@ body:
       value: |
         感谢您为 QQ Runtime 生态贡献插件！
         建议在框架后台“已安装插件”中点击“申请上架”或插件市场点击“申请发布插件”自动生成本表单内容。
-        提交本工单后，CI 机器人将自动校验您的 Release ZIP、哈希与依赖，通过后将自动上架分发到所有节点的插件市场！
+        提交后，CI 会预检 Release ZIP 和哈希，并生成供维护者审核的清单草稿。预检通过不代表已上架。
   - type: input
     id: plugin_id
     attributes:
@@ -49,16 +49,12 @@ body:
       placeholder: https://github.com/<owner>/<repo>
     validations:
       required: true
-  - type: dropdown
-    id: category
+  - type: input
+    id: tags
     attributes:
-      label: 插件市场分类 (Category)
-      options:
-        - tools
-        - utility
-        - ai
-        - entertainment
-        - other
+      label: 市场分类标签 (Tags)
+      description: 1–8个复用分类标签，以逗号、顿号或分号分隔，例如：文游, 养成 或 AI, 媒体, 绘图
+      placeholder: 工具, 快捷指令
     validations:
       required: true
   - type: input
