@@ -1,104 +1,230 @@
 {
-  "version": "1.3.0",
-  "updated_at": "2026-11-03",
+  "version": "1.3.1",
+  "updated_at": "2026-11-25",
   "plugins": [
+    {
+      "id": "plugin.command.shortcuts",
+      "name": "娱乐与工具",
+      "version": "0.5.0",
+      "author": "Chinachani",
+      "category": "utility",
+      "icon": "⌨️",
+      "description": "个人别名、创始人同群确认代执行、随机选择、掷骰和精确小数计算；不代发 QQ、代付款或运行宏",
+      "min_runtime_version": "1.52.0",
+      "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.command.shortcuts.zip",
+      "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.command.shortcuts.zip",
+      "tags": [
+        "工具",
+        "快捷指令",
+        "娱乐"
+      ],
+      "sha256": "1b5b5eb6d81b24c164631177abd07d4b264ed4b49c7ecdc9937de061f1948ea3",
+      "size_bytes": 22372,
+      "permissions": [
+        "plugin.command.shortcuts.manage"
+      ]
+    },
+    {
+      "id": "plugin.game.naruto",
+      "name": "火影怀旧融合版",
+      "version": "0.34.6",
+      "author": "Chinachani",
+      "category": "game",
+      "icon": "🍥",
+      "description": "两版火影资料融合的已核验基础养成子集；逐群独立存档、可编辑规则，非完整旧战斗复刻",
+      "min_runtime_version": "1.52.0",
+      "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.game.naruto.zip",
+      "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.game.naruto.zip",
+      "tags": [
+        "文游",
+        "养成",
+        "火影"
+      ],
+      "sha256": "f9de3f266118de44ba125a7440943d3f15f5ce604b068aa394c2865de2f4f929",
+      "size_bytes": 335755,
+      "permissions": [
+        "plugin.game.naruto.manage"
+      ]
+    },
+    {
+      "id": "plugin.game.skycity",
+      "name": "天空之城怀旧版",
+      "version": "0.29.8",
+      "author": "Chinachani",
+      "category": "game",
+      "icon": "🏙️",
+      "description": "天空之城资源、科技与建造的可核验经营子集；独立SQLite与逐群世界，非全量旧宏复刻",
+      "min_runtime_version": "1.52.0",
+      "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.game.skycity.zip",
+      "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.game.skycity.zip",
+      "tags": [
+        "文游",
+        "经营"
+      ],
+      "sha256": "fbe1fafad3e2da182c558dd64827d424da49a8b088eae474b02b1ffac6da2a58",
+      "size_bytes": 19262230,
+      "permissions": [
+        "plugin.game.skycity.manage"
+      ]
+    },
+    {
+      "id": "plugin.game.nations",
+      "name": "大国崛起怀旧版",
+      "version": "0.27.6",
+      "author": "Chinachani",
+      "category": "game",
+      "icon": "🏰",
+      "description": "建国、采集、建筑、征兵与石斧制造的经营子集，逐群隔离；不包含未核实战斗和贸易",
+      "min_runtime_version": "1.52.0",
+      "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.game.nations.zip",
+      "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.game.nations.zip",
+      "tags": [
+        "文游",
+        "经营",
+        "策略"
+      ],
+      "sha256": "8d969411dc35f10dea26dae35c7fcc756cb866b16445f3a9cea85d3d7fda307c",
+      "size_bytes": 17054866,
+      "permissions": [
+        "plugin.game.nations.manage"
+      ]
+    },
+    {
+      "id": "plugin.game.familiars",
+      "name": "使魔大战怀旧版",
+      "version": "0.43.7",
+      "author": "Chinachani",
+      "category": "game",
+      "icon": "🐾",
+      "description": "明文规则核验后的采集与制造子集，不执行旧DLL/EXE、不导入旧个人数据；逐群独立存档",
+      "min_runtime_version": "1.52.0",
+      "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.game.familiars.zip",
+      "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.game.familiars.zip",
+      "tags": [
+        "文游",
+        "养成"
+      ],
+      "sha256": "3168199fe5efb09816e4e26c08755eac81398f2d58f543ad8aa3a78a2028630a",
+      "size_bytes": 12907513,
+      "permissions": [
+        "plugin.game.familiars.manage"
+      ]
+    },
+    {
+      "id": "plugin.group.insights",
+      "name": "群观察统计",
+      "version": "0.1.0",
+      "author": "Chinachani",
+      "category": "utility",
+      "icon": "📊",
+      "description": "默认关闭收集的本群活动、入退群与明确邀请统计；只看实际事件，不存正文、不处分成员",
+      "min_runtime_version": "1.20.0",
+      "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.group.insights.zip",
+      "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.group.insights.zip",
+      "tags": [
+        "工具",
+        "群管",
+        "统计"
+      ],
+      "sha256": "04cd9b0623ab8829a313531da12ea8376ff1f19adb30a14e1f9405176b571321",
+      "size_bytes": 9769,
+      "permissions": [
+        "plugin.group.insights.manage"
+      ]
+    },
     {
       "id": "plugin.video.service",
       "name": "AI 视频服务",
-      "version": "0.4.3",
+      "version": "0.7.1",
       "author": "Chinachani",
       "category": "ai",
       "icon": "🎬",
       "description": "文生视频与图生视频多模态生成服务，深度兼容 OpenAI、Google Veo、Agnes 及自定义协议，全异步轮询队列与 QQ 富媒体通道",
-      "min_runtime_version": "1.7.8",
+      "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.video.service.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.video.service.zip",
-      "sha256": "4fe609edc499afa7accbd0df13664c30abf8b97d2c135d1ae5d7b071295aa99a",
+      "sha256": "9203692882ae0ffe8d2b919a4dbfe8a427ce8330a4f847091f10cf7afad23a59",
       "permissions": [
         "plugin.video.service.manage"
       ],
-      "size_bytes": 24756,
+      "size_bytes": 36062,
       "tags": [
         "AI",
-        "视频",
-        "文生视频",
-        "图生视频"
+        "媒体",
+        "视频"
       ]
     },
     {
       "id": "plugin.audio.service",
       "name": "AI 语音服务",
-      "version": "0.4.3",
+      "version": "0.6.1",
       "author": "Chinachani",
       "category": "ai",
       "icon": "🎙️",
       "description": "文字转语音 (TTS) 与声音克隆 / 音乐生成",
-      "min_runtime_version": "1.7.8",
+      "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.audio.service.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.audio.service.zip",
-      "sha256": "9f9b60b6206375799a90d8e109d1c83c85eaf7294277eaf8e382ce18dc57124b",
+      "sha256": "915239f5a8e162b2f20acc65ecfcc402d73d0c2445ea5401ccd0d54ac5248f82",
       "permissions": [
         "plugin.audio.service.manage"
       ],
-      "size_bytes": 24578,
+      "size_bytes": 30216,
       "tags": [
         "AI",
-        "语音",
-        "TTS",
-        "朗读"
+        "媒体",
+        "语音"
       ]
     },
     {
       "id": "plugin.drawimg.service",
       "name": "AI 绘图服务",
-      "version": "0.9.3",
+      "version": "0.14.2",
       "author": "Chinachani",
       "category": "ai",
       "icon": "🎨",
       "description": "基于 Stable Diffusion 与 DALL-E 的 AI 智能绘图服务，支持智能红/绿/黄/蓝四色演播室幕布免抠底图（防反光漫反射）、提示词防改写、单图/多图改图与积分管理",
-      "min_runtime_version": "1.7.8",
+      "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.drawimg.service.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.drawimg.service.zip",
-      "sha256": "90afebc1beb274fd1eeec9f5286e1d422b94948b5dfbe9f3465bdab469517c95",
+      "sha256": "5b33966a626ac2c48635307a1473f48d64fd66144c50d35791904d6749bb050b",
       "permissions": [
         "plugin.dg.manage"
       ],
-      "size_bytes": 83159,
+      "size_bytes": 100045,
       "tags": [
         "AI",
-        "生图",
-        "绘画",
-        "积分"
+        "媒体",
+        "绘图"
       ],
-      "size": 83159
+      "size": 100045
     },
     {
       "id": "plugin.word2ppt",
       "name": "Word 转 PPT",
-      "version": "0.33.4",
+      "version": "0.34.1",
       "author": "Chinachani",
       "category": "utility",
       "icon": "📊",
       "description": "智能文档解析与演示文稿排版插件，支持 Word 文档一键转 PPT、大纲提炼与多种精美模板",
-      "min_runtime_version": "1.7.8",
+      "min_runtime_version": "1.43.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.word2ppt.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.word2ppt.zip",
-      "sha256": "32e700c6030bd649d7cbf5786b85bf9622049f60f61f81f8714e9e6e0df81394",
+      "sha256": "4c8d4aff6a1ce14bd3960830303c6be30deb348cf9d01ac15dbb25008bbbe1b1",
       "permissions": [
         "plugin.word2ppt.manage"
       ],
-      "size_bytes": 44131,
+      "size_bytes": 47259,
       "tags": [
+        "工具",
         "办公",
-        "文档",
-        "PPT",
-        "效率"
+        "文档"
       ]
     },
     {
       "id": "plugin.demo.guide",
       "name": "开发指南演示",
-      "version": "1.3.0",
+      "version": "1.4.1",
       "author": "Chinachani",
       "category": "tools",
       "icon": "📖",
@@ -106,94 +232,62 @@
       "min_runtime_version": "0.7.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.demo.guide.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.demo.guide.zip",
-      "sha256": "cec4484087b24557acf57f11c270b5cfb58b928e7fa15ac4701f9c53f447ad54",
+      "sha256": "3a621938a122d9f2cf6519c72fc2d5853e17b8d840d18b4f25384a4e224bf7c4",
       "permissions": [
-        "plugins.manage"
+        "plugin.demo.guide.manage"
       ],
-      "size_bytes": 12822,
+      "size_bytes": 11472,
       "tags": [
+        "工具",
         "开发",
-        "演示",
-        "指南",
-        "模板"
+        "演示"
       ]
     },
     {
       "id": "plugin.bili",
       "name": "B站解析",
-      "version": "1.11.5",
+      "version": "1.14.0",
       "author": "Chinachani",
       "category": "media",
       "icon": "📺",
-      "description": "B站音视频解析与下载，支持播放器直达、手机适配封面及超限自动降低清晰度",
-      "min_runtime_version": "1.7.8",
+      "description": "B站音视频解析与下载，支持播放器直达、手机适配封面及视频超限普通文件兜底",
+      "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.bili.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.bili.zip",
-      "sha256": "3722e8fda6b7cf984cebd21e6339874dccb7de87074789ae11e71dca8b5a8f05",
+      "sha256": "f3fa89516318c647a9e2d45359dc99816cd25603672a35faeacd3b93c8eef920",
       "permissions": [
         "plugin.bili.manage"
       ],
-      "size_bytes": 33776,
+      "size_bytes": 41595,
       "tags": [
-        "B站",
+        "媒体",
         "视频",
-        "音频",
-        "解析",
-        "下载",
-        "Cookie同步"
+        "B站"
       ],
-      "size": 33776
+      "size": 41595
     },
     {
       "id": "plugin.dy",
       "name": "抖音解析",
-      "version": "0.6.17",
+      "version": "0.9.0",
       "author": "Chinachani",
       "category": "media",
       "icon": "🎵",
-      "description": "抖音解析支持超限自动降低画质、手机适配图片及普通文件兜底",
-      "min_runtime_version": "1.7.8",
+      "description": "抖音音视频与图集解析，支持手机适配封面、视频压缩和普通文件兜底",
+      "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.dy.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.dy.zip",
-      "sha256": "a96282b145fb745296c34f7d38f3d5f75041916d4efb7c010e5a051bdabaf926",
+      "sha256": "04b1c209b7b96b020e0f9dd245292ab127300e8c50b98801791d2f3b05abb9ad",
       "permissions": [
         "plugin.dy.manage"
       ],
-      "size_bytes": 23377,
+      "size_bytes": 30058,
       "tags": [
-        "抖音",
+        "媒体",
         "视频",
-        "图集",
-        "翻页",
-        "打包",
-        "音频",
-        "解析",
-        "下载"
+        "抖音"
       ],
-      "size": 23377
-    },
-    {
-      "id": "plugin.selfauth",
-      "name": "自助授权",
-      "version": "1.2.1",
-      "author": "Chinachani",
-      "category": "tools",
-      "icon": "🔑",
-      "description": "自助授权与签到积分兑换插件，支持签到攒积分、积分兑换机器人授权、充值与订单查询",
-      "min_runtime_version": "1.7.8",
-      "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.selfauth.zip",
-      "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.selfauth.zip",
-      "sha256": "375555b15b16a019b594b6945f7b79dc180ca0976db83319d92443a1ec367661",
-      "permissions": [
-        "plugin.selfauth.manage"
-      ],
-      "size_bytes": 12511,
-      "tags": [
-        "授权",
-        "签到",
-        "积分",
-        "兑换"
-      ]
+      "size": 30058
     },
     {
       "id": "plugin.sw",
@@ -212,16 +306,15 @@
       ],
       "size_bytes": 19760,
       "tags": [
+        "工具",
         "Steam",
-        "监控",
-        "推送",
-        "游戏"
+        "监控"
       ]
     },
     {
       "id": "plugin.watermarks",
       "name": "水印清理",
-      "version": "1.6.4",
+      "version": "1.7.1",
       "author": "Chinachani",
       "category": "tools",
       "icon": "🧹",
@@ -229,66 +322,59 @@
       "min_runtime_version": "0.12.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.watermarks.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.watermarks.zip",
-      "sha256": "5e2ac3001c39da51425e91c0320aa17837c695705f970064a753e83dcbdbb4b4",
+      "sha256": "fbd6161c78ab11a8c680102108b5d48408026c6bf7caca77993f0281a386ea29",
       "permissions": [
         "plugin.watermarks.manage"
       ],
-      "size_bytes": 28913,
+      "size_bytes": 30977,
       "tags": [
-        "水印",
-        "元数据",
-        "清理",
-        "EXIF",
-        "C2PA",
-        "安全"
+        "工具",
+        "媒体",
+        "水印"
       ]
     },
     {
       "id": "plugin.meme",
       "name": "表情包",
-      "version": "0.1.6",
+      "version": "0.3.3",
       "author": "Chinachani",
       "category": "entertainment",
       "icon": "🎭",
       "description": "MemeCrafters 表情包生成：/meme list 模板列表、模糊搜索、别名与停用管理、头像与引用图兜底",
-      "min_runtime_version": "0.15.0",
+      "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.meme.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.meme.zip",
-      "sha256": "d66634a1dcd08794159845bc224a6b825ad0fb39bf36e23298c8b5a58601af82",
+      "sha256": "302512dbf8bade2f48887b382c1840e8822acfe43517ddb6550b61dd6440fc16",
       "permissions": [
         "plugin.meme.manage"
       ],
-      "size_bytes": 16713,
+      "size_bytes": 18119,
       "tags": [
-        "表情包",
-        "图片",
         "娱乐",
-        "梗图"
+        "媒体",
+        "表情包"
       ]
     },
     {
       "id": "plugin.na",
       "name": "New API 用户中心",
-      "version": "1.0.2",
+      "version": "1.1.1",
       "author": "Chinachani",
       "category": "tools",
       "icon": "🌐",
       "description": "New API / One API 用户中心：账户绑定、额度查询、用量分析、模型统计、API 令牌管理及主动预警提醒",
-      "min_runtime_version": "0.15.0",
+      "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.na.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.na.zip",
-      "sha256": "47d635d674fa089ab4d39b6e722f510c318375fc940cc44024e108f9680cef60",
+      "sha256": "ed4cf38686ed3795c0d7bee1e8575e7fc6a464999343c230ce32da995e7056d7",
       "permissions": [
         "plugin.na.manage"
       ],
-      "size_bytes": 33123,
+      "size_bytes": 33616,
       "tags": [
-        "API",
-        "NewAPI",
-        "额度",
-        "令牌",
-        "用量",
-        "工具"
+        "工具",
+        "AI",
+        "New API"
       ]
     }
   ]
