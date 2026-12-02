@@ -135,7 +135,7 @@
     {
       "id": "plugin.video.service",
       "name": "AI 视频服务",
-      "version": "0.7.1",
+      "version": "0.7.2",
       "author": "Chinachani",
       "category": "ai",
       "icon": "🎬",
@@ -143,11 +143,11 @@
       "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.video.service.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.video.service.zip",
-      "sha256": "9203692882ae0ffe8d2b919a4dbfe8a427ce8330a4f847091f10cf7afad23a59",
+      "sha256": "9ff0fb35ecda2b0ed5221298b6388e7067c8062a46ea067b2dcd0e624c53bedf",
       "permissions": [
         "plugin.video.service.manage"
       ],
-      "size_bytes": 36062,
+      "size_bytes": 36236,
       "tags": [
         "AI",
         "媒体",
@@ -157,7 +157,7 @@
     {
       "id": "plugin.audio.service",
       "name": "AI 语音服务",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "author": "Chinachani",
       "category": "ai",
       "icon": "🎙️",
@@ -165,11 +165,11 @@
       "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.audio.service.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.audio.service.zip",
-      "sha256": "915239f5a8e162b2f20acc65ecfcc402d73d0c2445ea5401ccd0d54ac5248f82",
+      "sha256": "b29504c233888e70d0818bc3e493d36b36c8225fca8ed146f7daab9332a7f6d5",
       "permissions": [
         "plugin.audio.service.manage"
       ],
-      "size_bytes": 30216,
+      "size_bytes": 30375,
       "tags": [
         "AI",
         "媒体",
@@ -179,7 +179,7 @@
     {
       "id": "plugin.drawimg.service",
       "name": "AI 绘图服务",
-      "version": "0.14.2",
+      "version": "0.14.3",
       "author": "Chinachani",
       "category": "ai",
       "icon": "🎨",
@@ -187,17 +187,17 @@
       "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.drawimg.service.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.drawimg.service.zip",
-      "sha256": "5b33966a626ac2c48635307a1473f48d64fd66144c50d35791904d6749bb050b",
+      "sha256": "488837bf5731a25bb0d2c32cdcc7bff4af573b26a0ce7eb7a391f724f7771c2c",
       "permissions": [
         "plugin.dg.manage"
       ],
-      "size_bytes": 100045,
+      "size_bytes": 100433,
       "tags": [
         "AI",
         "媒体",
         "绘图"
       ],
-      "size": 100045
+      "size": 100433
     },
     {
       "id": "plugin.word2ppt",
@@ -336,7 +336,7 @@
     {
       "id": "plugin.meme",
       "name": "表情包",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "author": "Chinachani",
       "category": "entertainment",
       "icon": "🎭",
@@ -344,11 +344,11 @@
       "min_runtime_version": "1.52.0",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.meme.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.meme.zip",
-      "sha256": "302512dbf8bade2f48887b382c1840e8822acfe43517ddb6550b61dd6440fc16",
+      "sha256": "a73473b1bdcc6a8e8747de0225b8c01b1b048a76b933bbca701ded4e6ea686e3",
       "permissions": [
         "plugin.meme.manage"
       ],
-      "size_bytes": 18119,
+      "size_bytes": 18290,
       "tags": [
         "娱乐",
         "媒体",
