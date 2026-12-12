@@ -27,7 +27,7 @@
     {
       "id": "plugin.game.naruto",
       "name": "火影怀旧融合版",
-      "version": "0.34.6",
+      "version": "0.34.9",
       "author": "Chinachani",
       "category": "game",
       "icon": "🍥",
@@ -40,8 +40,8 @@
         "养成",
         "火影"
       ],
-      "sha256": "f9de3f266118de44ba125a7440943d3f15f5ce604b068aa394c2865de2f4f929",
-      "size_bytes": 335755,
+      "sha256": "606adba33c4c29f83cb507d0b42fe2911a5d72fc19d788b3925a457f57824e55",
+      "size_bytes": 336754,
       "permissions": [
         "plugin.game.naruto.manage"
       ]
@@ -49,7 +49,7 @@
     {
       "id": "plugin.game.skycity",
       "name": "天空之城怀旧版",
-      "version": "0.29.8",
+      "version": "0.30.3",
       "author": "Chinachani",
       "category": "game",
       "icon": "🏙️",
@@ -61,8 +61,8 @@
         "文游",
         "经营"
       ],
-      "sha256": "fbe1fafad3e2da182c558dd64827d424da49a8b088eae474b02b1ffac6da2a58",
-      "size_bytes": 19262230,
+      "sha256": "70b69c53db4c203f1fba42fa5ca7b71cfbae1a5d44e6e2f57bfcf772ebf00fb4",
+      "size_bytes": 19267418,
       "permissions": [
         "plugin.game.skycity.manage"
       ]
@@ -70,7 +70,7 @@
     {
       "id": "plugin.game.nations",
       "name": "大国崛起怀旧版",
-      "version": "0.27.6",
+      "version": "0.27.9",
       "author": "Chinachani",
       "category": "game",
       "icon": "🏰",
@@ -83,8 +83,8 @@
         "经营",
         "策略"
       ],
-      "sha256": "8d969411dc35f10dea26dae35c7fcc756cb866b16445f3a9cea85d3d7fda307c",
-      "size_bytes": 17054866,
+      "sha256": "f44b20cb388c0685e04acdfc07a738fd95bbb25bb6d5aeb901f286126055c4fb",
+      "size_bytes": 17055861,
       "permissions": [
         "plugin.game.nations.manage"
       ]
@@ -92,7 +92,7 @@
     {
       "id": "plugin.game.familiars",
       "name": "使魔大战怀旧版",
-      "version": "0.43.7",
+      "version": "0.45.2",
       "author": "Chinachani",
       "category": "game",
       "icon": "🐾",
@@ -104,8 +104,8 @@
         "文游",
         "养成"
       ],
-      "sha256": "3168199fe5efb09816e4e26c08755eac81398f2d58f543ad8aa3a78a2028630a",
-      "size_bytes": 12907513,
+      "sha256": "c7c73ac3afff228d26a52b080d67fd2ac9b7498c0fc79ac1abdf97e64a9888a5",
+      "size_bytes": 12915354,
       "permissions": [
         "plugin.game.familiars.manage"
       ]
@@ -135,19 +135,19 @@
     {
       "id": "plugin.video.service",
       "name": "AI 视频服务",
-      "version": "0.7.2",
+      "version": "0.10.2",
       "author": "Chinachani",
       "category": "ai",
       "icon": "🎬",
       "description": "文生视频与图生视频多模态生成服务，深度兼容 OpenAI、Google Veo、Agnes 及自定义协议，全异步轮询队列与 QQ 富媒体通道",
-      "min_runtime_version": "1.52.0",
+      "min_runtime_version": "1.87.5",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.video.service.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.video.service.zip",
-      "sha256": "9ff0fb35ecda2b0ed5221298b6388e7067c8062a46ea067b2dcd0e624c53bedf",
+      "sha256": "ad58e215942563887f6cb4fa518e64eeab9126c4654e8dbd8b698596a9c74929",
       "permissions": [
         "plugin.video.service.manage"
       ],
-      "size_bytes": 36236,
+      "size_bytes": 38314,
       "tags": [
         "AI",
         "媒体",
@@ -157,19 +157,19 @@
     {
       "id": "plugin.audio.service",
       "name": "AI 语音服务",
-      "version": "0.6.2",
+      "version": "0.9.2",
       "author": "Chinachani",
       "category": "ai",
       "icon": "🎙️",
       "description": "文字转语音 (TTS) 与声音克隆 / 音乐生成",
-      "min_runtime_version": "1.52.0",
+      "min_runtime_version": "1.87.5",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.audio.service.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.audio.service.zip",
-      "sha256": "b29504c233888e70d0818bc3e493d36b36c8225fca8ed146f7daab9332a7f6d5",
+      "sha256": "27a8e43b3de718b09b67180268de346b9e31e6fdceef9c7f634eb3430150d589",
       "permissions": [
         "plugin.audio.service.manage"
       ],
-      "size_bytes": 30375,
+      "size_bytes": 32433,
       "tags": [
         "AI",
         "媒体",
@@ -179,25 +179,25 @@
     {
       "id": "plugin.drawimg.service",
       "name": "AI 绘图服务",
-      "version": "0.14.3",
+      "version": "0.17.7",
       "author": "Chinachani",
       "category": "ai",
       "icon": "🎨",
       "description": "基于 Stable Diffusion 与 DALL-E 的 AI 智能绘图服务，支持智能红/绿/黄/蓝四色演播室幕布免抠底图（防反光漫反射）、提示词防改写、单图/多图改图与积分管理",
-      "min_runtime_version": "1.52.0",
+      "min_runtime_version": "1.87.4",
       "download_url": "https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.drawimg.service.zip",
       "proxy_download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/Chinachani/Runtime-doc/main/plugins/plugin.drawimg.service.zip",
-      "sha256": "488837bf5731a25bb0d2c32cdcc7bff4af573b26a0ce7eb7a391f724f7771c2c",
+      "sha256": "442691bf967911672a414c27d51dc3ed42f334e52a9929435a671b1d93cb1948",
       "permissions": [
         "plugin.dg.manage"
       ],
-      "size_bytes": 100433,
+      "size_bytes": 106487,
       "tags": [
         "AI",
         "媒体",
         "绘图"
       ],
-      "size": 100433
+      "size": 106487
     },
     {
       "id": "plugin.word2ppt",
